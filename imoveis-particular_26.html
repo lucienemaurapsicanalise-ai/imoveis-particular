@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão Imóveis — Afrânio & Luciene</title>
+<style>
+:root{--verde:#1a6b4a;--verde2:#27ae60;--cinza:#f4f6f8;--borda:#e2e8f0;--texto:#1a1a2e;--branco:#fff;--vermelho:#dc2626;--amarelo:#d97706;--azul:#1d4ed8;--roxo:#7c3aed;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cinza);color:var(--texto);min-height:100vh;}
+/* LOGIN */
+#tela-login{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1a6b4a,#0f3d2b);}
+.login-box{background:#fff;border-radius:16px;padding:48px 40px;width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.login-input{width:100%;padding:12px 16px;border:2px solid var(--borda);border-radius:8px;font-size:15px;outline:none;margin-bottom:12px;}
+.login-input:focus{border-color:var(--verde);}
+.login-btn{width:100%;padding:13px;background:var(--verde);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;}
+/* HEADER */
+#app{display:none;}
+.header{background:var(--verde);color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.header-btns{display:flex;gap:6px;}
+.hbtn{padding:6px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;}
+/* COMPETÊNCIA */
+.comp-bar{background:#fff;border-bottom:1px solid var(--borda);padding:10px 20px;display:flex;align-items:center;gap:12px;}
+.comp-mes{font-size:19px;font-weight:700;color:var(--verde);}
+.btn-nav{padding:5px 12px;border:1px solid var(--borda);background:#fff;border-radius:6px;font-size:13px;cursor:pointer;}
+.btn-nav:hover{background:var(--verde);color:#fff;border-color:var(--verde);}
+/* TABS */
+.tabs{background:#fff;border-bottom:1px solid var(--borda);padding:0 20px;display:flex;overflow-x:auto;gap:0;}
+.tab{padding:13px 18px;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;color:#6b7280;display:flex;align-items:center;gap:5px;}
+.tab:hover{color:var(--verde);}
+.tab.ativo{color:var(--verde);border-bottom-color:var(--verde);font-weight:600;}
+.tab-dot{width:8px;height:8px;border-radius:50%;}
+/* CONTENT */
+.content{padding:20px;max-width:1400px;margin:0 auto;}
+/* CARD RESUMO */
+.resumo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px;}
+.rcard{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.rcard-label{font-size:11px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.rcard-val{font-size:22px;font-weight:700;color:var(--verde);}
+/* BARRA ÁGUA/ENERGIA */
+.predio-config{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;}
+.pc-campo{display:flex;flex-direction:column;gap:4px;}
+.pc-label{font-size:11px;color:#6b7280;font-weight:600;text-transform:uppercase;}
+.pc-input{padding:7px 10px;border:1px solid var(--borda);border-radius:6px;font-size:14px;width:160px;outline:none;}
+.pc-input:focus{border-color:var(--verde);}
+.btn-ratear{padding:8px 16px;background:var(--verde);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;}
+/* CARD UNIDADE */
+.ucard{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:18px;overflow:hidden;}
+.ucard-header{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ucard-titulo{font-size:16px;font-weight:700;color:#fff;}
+.ucard-sub{font-size:12px;color:rgba(255,255,255,.8);}
+.ucard-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.ubtn{padding:5px 10px;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;}
+.ucard-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
+@media(max-width:900px){.ucard-body{grid-template-columns:1fr;}}
+.ucol{padding:14px 16px;border-right:1px solid #f0f0f0;}
+.ucol:last-child{border-right:none;}
+.ucol-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid currentColor;}
+.campo-linha{margin-bottom:8px;}
+.campo-linha label{display:block;font-size:10px;color:#9e9e9e;font-weight:600;margin-bottom:2px;}
+.campo-linha input,.campo-linha select,.campo-linha textarea{width:100%;border:none;border-bottom:1px solid #e0e0e0;padding:3px 0;font-size:13px;outline:none;background:transparent;font-family:inherit;}
+.campo-linha textarea{resize:none;}
+.campo-linha input:focus,.campo-linha select:focus{border-bottom-color:var(--verde);}
+.total-box{background:#f8fafb;border-radius:8px;padding:10px;margin:10px 0;}
+.total-box-label{font-size:11px;color:#9e9e9e;font-weight:600;}
+.total-box-val{font-size:22px;font-weight:700;}
+.quitado-btn{padding:7px 18px;border:none;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px;}
+.saldo-box{border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;margin-top:6px;}
+/* FECHAMENTO */
+.fech-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:16px;}
+.fech-titulo{font-size:16px;font-weight:700;color:var(--verde);margin-bottom:16px;}
+.fech-linha{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:14px;}
+.fech-linha:last-child{border-bottom:none;}
+.fech-total{font-weight:700;font-size:16px;}
+.fech-positivo{color:var(--verde);}
+.fech-negativo{color:var(--vermelho);}
+/* PAINEL */
+.painel-linha{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px;}
+.painel-linha:last-child{border-bottom:none;}
+.barra{background:#e2e8f0;border-radius:99px;height:10px;overflow:hidden;margin:6px 0 10px;}
+.barra-fill{height:100%;border-radius:99px;}
+/* INADIMPLENTE */
+.inad-card{background:#fff5f5;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+/* ALERTA */
+.alerta{background:#fff8e1;border:1px solid #ffd54f;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;}
+.alerta.urgente{background:#fff5f5;border-color:#fca5a5;}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.aberto{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:28px;width:560px;max-width:95vw;max-height:90vh;overflow-y:auto;}
+.modal-titulo{font-size:18px;font-weight:700;margin-bottom:20px;color:var(--verde);}
+.modal-acoes{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;}
+.btn-ok{background:var(--verde);color:#fff;border:none;border-radius:8px;padding:9px 22px;font-size:14px;font-weight:600;cursor:pointer;}
+.btn-cancel{background:#e2e8f0;color:var(--texto);border:none;border-radius:8px;padding:9px 22px;font-size:14px;cursor:pointer;}
+.mc{margin-bottom:10px;}
+.mc label{display:block;font-size:11px;color:#6b7280;font-weight:600;margin-bottom:3px;}
+.mc input,.mc select,.mc textarea{width:100%;padding:8px 10px;border:1px solid var(--borda);border-radius:6px;font-size:14px;outline:none;font-family:inherit;}
+.mc input:focus,.mc select:focus{border-color:var(--verde);}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--verde);color:#fff;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:9999;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.erro{background:var(--vermelho);}
+/* CONTRATO */
+.doc{font-family:'Times New Roman',serif;font-size:13px;line-height:1.8;padding:30px;}
+.doc h1{text-align:center;font-size:16px;margin-bottom:16px;}
+.doc p{margin-bottom:10px;text-align:justify;}
+.doc .assinaturas{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.doc .ass{text-align:center;border-top:1px solid #000;padding-top:6px;font-size:12px;}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;}
+.badge-venc{background:#fff8e1;color:#795548;}
+.badge-venc.urgente{background:#ffebee;color:#c62828;}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="tela-login">
+  <div class="login-box">
+    <div style="font-size:46px;margin-bottom:10px">🏢</div>
+    <div style="font-size:20px;font-weight:700;color:var(--verde);margin-bottom:4px">Gestão de Imóveis</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:28px">Afrânio Melo & Luciene Maura</div>
+    <input type="password" id="login-senha" class="login-input" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter')fazerLogin()">
+    <button class="login-btn" onclick="fazerLogin()">Entrar</button>
+    <div id="login-erro" style="color:var(--vermelho);font-size:13px;margin-top:8px;display:none">Senha incorreta.</div>
+  </div>
+</div>
+<!-- APP -->
+<div id="app">
+  <div class="header">
+    <div>
+      <div style="font-size:16px;font-weight:700">🏢 Gestão de Imóveis</div>
+      <div style="font-size:11px;opacity:.7">Afrânio Melo & Luciene Maura</div>
+    </div>
+    <div class="header-btns">
+      <button class="hbtn" style="background:#27ae60;color:#fff" onclick="salvarNuvem()">☁️ Salvar</button>
+      <button class="hbtn" style="background:#e67e22;color:#fff" onclick="carregarNuvem()">⬇️ Carregar</button>
+      <button class="hbtn" style="background:rgba(255,255,255,.2);color:#fff" onclick="sair()">Sair</button>
+    </div>
+  </div>
+  <div class="comp-bar">
+    <span style="font-size:11px;color:#6b7280;font-weight:600;text-transform:uppercase">📅 Competência</span>
+    <button class="btn-nav" onclick="navMes(-1)">← Ant.</button>
+    <span class="comp-mes" id="comp-label"></span>
+    <select id="comp-select" style="padding:5px 8px;border:1px solid var(--borda);border-radius:6px;font-size:13px" onchange="mudarMes(this.value)"></select>
+    <button class="btn-nav" onclick="navMes(1)">Próx. →</button>
+  </div>
+  <div class="tabs" id="tabs-wrapper"></div>
+  <div class="content" id="content-area"></div>
+</div>
+<!-- MODAIS -->
+<div class="modal-overlay" id="modal-predio">
+  <div class="modal">
+    <div class="modal-titulo" id="mp-titulo">Novo Prédio</div>
+    <div class="mc"><label>Nome</label><input id="mp-nome" placeholder="Ex: Ed. Veraneio"></div>
+    <div class="mc"><label>Endereço</label><input id="mp-end"></div>
+    <div class="modal-acoes">
+      <button class="btn-cancel" onclick="fecharModal('modal-predio')">Cancelar</button>
+      <button class="btn-ok" onclick="salvarPredio()">Salvar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-unidade">
+  <div class="modal">
+    <div class="modal-titulo">Nova Unidade</div>
+    <div class="mc"><label>Número / Nome</label><input id="mu-numero" placeholder="Ex: AP. 101"></div>
+    <div class="modal-acoes">
+      <button class="btn-cancel" onclick="fecharModal('modal-unidade')">Cancelar</button>
+      <button class="btn-ok" onclick="salvarNovaUnidade()">Adicionar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-doc">
+  <div class="modal" style="width:780px">
+    <div class="modal-titulo" id="modal-doc-titulo">Documento</div>
+    <div id="modal-doc-body"></div>
+    <div class="modal-acoes">
+      <button class="btn-cancel" onclick="fecharModal('modal-doc')">Fechar</button>
+      <button class="btn-ok" onclick="imprimirDoc()">🖨️ Imprimir / PDF</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SENHA='aposentadoria';
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbzwJZobN-etaNZJW9EHEbU8lcKmDg1yQxBcE9goII-LTCe5aMk4leON1bg-Qi0nDZEr4Q/exec';
+const CHAVE='imoveis_particular_v2';
+const AUTH_KEY='imoveis_auth_v2';
+const CORES=['#1a6b4a','#1d4ed8','#7c3aed','#0891b2','#b45309','#be185d','#047857','#9333ea'];
+const MESES_NOME=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MESES_NOME_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MESES_NOME_UP=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+
+let dados={predios:[],meses:{}};
+let abaPredioId=null, mesSel='', editandoPredioId=null, predioUnidadeId=null;
+
+// ===== AUTH =====
+function fazerLogin(){
+  if(document.getElementById('login-senha').value===SENHA){
+    sessionStorage.setItem(AUTH_KEY,'1');
+    document.getElementById('tela-login').style.display='none';
+    document.getElementById('app').style.display='block';
+    iniciar();
+  } else document.getElementById('login-erro').style.display='block';
+}
+function sair(){sessionStorage.removeItem(AUTH_KEY);location.reload();}
+
+// ===== INIT =====
+function iniciar(){
+  const h=new Date();
+  mesSel=`${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}`;
+  carregarLocal();
+  if(!abaPredioId&&dados.predios.length>0)abaPredioId=dados.predios[0].id;
+  renderTabs(); renderCompetencia(); renderContent();
+}
+function carregarLocal(){
+  const d=localStorage.getItem(CHAVE);
+  if(d){try{dados=JSON.parse(d);}catch(e){}}
+  if(!dados.predios||dados.predios.length===0){
+    const a=localStorage.getItem('imoveis_v11');
+    if(a){try{dados=JSON.parse(a);}catch(e){}}
+  }
+}
+function sv(){localStorage.setItem(CHAVE,JSON.stringify(dados));}
+
+// ===== MES =====
+function labelMes(m){const[y,mo]=m.split('-');return `${MESES_NOME[parseInt(mo)-1]}/${y}`;}
+function renderCompetencia(){
+  document.getElementById('comp-label').textContent=labelMes(mesSel);
+  const sel=document.getElementById('comp-select');
+  sel.innerHTML='';
+  const[y,mo]=mesSel.split('-').map(Number);
+  for(let i=-12;i<=12;i++){
+    const d=new Date(y,mo-1+i,1);
+    const v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    const o=document.createElement('option');
+    o.value=v;o.textContent=labelMes(v);
+    if(v===mesSel)o.selected=true;
+    sel.appendChild(o);
+  }
+}
+function mudarMes(v){mesSel=v;renderCompetencia();renderContent();}
+function navMes(d){
+  const[y,mo]=mesSel.split('-').map(Number);
+  const dt=new Date(y,mo-1+d,1);
+  mesSel=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+  renderCompetencia();renderContent();
+}
+function mesPrev(m){
+  const[y,mo]=m.split('-').map(Number);
+  const d=new Date(y,mo-2,1);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+
+// ===== TABS =====
+function renderTabs(){
+  const w=document.getElementById('tabs-wrapper');
+  w.innerHTML='';
+  dados.predios.forEach((p,i)=>{
+    const cor=CORES[i%CORES.length];
+    const t=document.createElement('div');
+    t.className='tab'+(p.id===abaPredioId?' ativo':'');
+    t.innerHTML=`<span class="tab-dot" style="background:${cor}"></span>${p.nome}`;
+    t.onclick=()=>{abaPredioId=p.id;renderTabs();renderContent();};
+    w.appendChild(t);
+  });
+  ['__painel','__fechamento'].forEach(id=>{
+    const t=document.createElement('div');
+    t.className='tab'+(abaPredioId===id?' ativo':'');
+    t.textContent=id==='__painel'?'📊 Painel':'📈 Fechamento';
+    t.onclick=()=>{abaPredioId=id;renderTabs();renderContent();};
+    w.appendChild(t);
+  });
+  const tn=document.createElement('div');
+  tn.className='tab';tn.style.color='var(--verde)';tn.style.fontWeight='600';
+  tn.textContent='+ Novo Prédio';tn.onclick=()=>abrirModalPredio();
+  w.appendChild(tn);
+}
+
+// ===== CONTENT =====
+function renderContent(){
+  const area=document.getElementById('content-area');
+  if(abaPredioId==='__painel'){renderPainel(area);return;}
+  if(abaPredioId==='__fechamento'){renderFechamento(area);return;}
+  const p=dados.predios.find(x=>x.id===abaPredioId);
+  if(!p){area.innerHTML='<p>Selecione um prédio.</p>';return;}
+  renderPredio(area,p);
+}
+
+// ===== PRÉDIO =====
+function renderPredio(area,predio){
+  const idx=dados.predios.indexOf(predio);
+  const cor=CORES[idx%CORES.length];
+  const pk=`predio_${predio.id}`;
+  const pc=dados.meses[pk]||{};
+
+  // Alertas vencimento
+  const hoje=new Date(),em60=new Date();em60.setDate(hoje.getDate()+60);
+  let alertasHTML='';
+  predio.unidades&&predio.unidades.forEach(u=>{
+    const vc=u.locatario&&u.locatario.vencimento_contrato||'';
+    if(!vc)return;
+    const dv=parseDateVenc(vc);
+    if(dv&&dv<=em60){
+      const urg=dv<=hoje;
+      alertasHTML+=`<div class="alerta${urg?' urgente':''}"><span>${urg?'🔴':'⚠️'}</span><span><strong>${u.numero}</strong> — ${u.locatario.nome||'—'}: contrato ${urg?'VENCIDO':'vence em breve'} (${vc})</span></div>`;
+    }
+  });
+
+  // Inadimplentes
+  let inadHTML='', qtdInad=0;
+  predio.unidades&&predio.unidades.forEach(u=>{
+    const mk=`${predio.id}__${u.id}__${mesSel}`;
+    const m=dados.meses[mk]||{};
+    const total=calcTotal(predio,u,m);
+    const pago=m.quitado?total:(parseFloat(m.pago)||0);
+    if(!m.quitado&&pago<total&&total>0){
+      qtdInad++;
+      const falta=total-pago;
+      const tel=(u.locatario&&u.locatario.tel||'').replace(/\D/g,'');
+      inadHTML+=`<div class="inad-card">
+        <div><div style="font-weight:600;color:var(--vermelho);font-size:14px">${u.locatario&&u.locatario.nome||'—'}</div>
+        <div style="font-size:12px;color:#6b7280">${u.numero} · ${u.locatario&&u.locatario.tel||'—'}</div></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:16px;font-weight:700;color:var(--vermelho)">R$ ${fmtR(falta)}</span>
+          <button onclick="enviarCobranca('${predio.id}','${u.id}')" style="padding:6px 12px;background:var(--verde);color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">📱 Cobrar</button>
+        </div>
+      </div>`;
+    }
+  });
+
+  // Totais mês
+  let totalMes=0,recebMes=0;
+  predio.unidades&&predio.unidades.forEach(u=>{
+    const mk=`${predio.id}__${u.id}__${mesSel}`;
+    const m=dados.meses[mk]||{};
+    const t=calcTotal(predio,u,m);
+    const pg=m.quitado?t:(parseFloat(m.pago)||0);
+    totalMes+=t;recebMes+=pg;
+  });
+  const pct=totalMes>0?Math.round(recebMes/totalMes*100):0;
+  const totalCotas=parseFloat(pc.total_cotas)||0;
+  const contaAgua=parseFloat(pc.conta_agua)||0;
+  const contaEnergia=parseFloat(pc.conta_energia_total)||0;
+
+  let html=`
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <div>
+      <div style="font-size:20px;font-weight:700;color:${cor}">${predio.nome}</div>
+      <div style="font-size:13px;color:#6b7280">${predio.endereco||''}</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="abrirModalUnidade('${predio.id}')" style="padding:8px 16px;background:${cor};color:#fff;border:none;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer">+ Nova Unidade</button>
+      <button onclick="editarPredio('${predio.id}')" style="padding:8px 16px;background:#8e44ad;color:#fff;border:none;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer">✏️ Editar</button>
+      <button onclick="limparMes('${predio.id}')" style="padding:8px 16px;background:#e67e22;color:#fff;border:none;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer">🗑 Limpar ${labelMes(mesSel)}</button>
+    </div>
+  </div>
+  ${alertasHTML}
+  ${qtdInad>0?`<div class="alerta urgente" style="margin-bottom:10px"><span>🔴</span><strong>Inadimplentes: ${qtdInad}</strong></div>${inadHTML}`:''}
+
+  <!-- RESUMO MÊS -->
+  <div class="resumo-grid">
+    <div class="rcard"><div class="rcard-label">Total do Mês</div><div class="rcard-val">R$ ${fmtR(totalMes)}</div></div>
+    <div class="rcard"><div class="rcard-label">Recebido</div><div class="rcard-val" style="color:var(--verde)">R$ ${fmtR(recebMes)}</div></div>
+    <div class="rcard"><div class="rcard-label">A Receber</div><div class="rcard-val" style="color:var(--vermelho)">R$ ${fmtR(totalMes-recebMes)}</div></div>
+    <div class="rcard"><div class="rcard-label">Recebimento ${pct}%</div>
+      <div class="barra"><div class="barra-fill" style="width:${pct}%;background:${cor}"></div></div>
+      <div class="rcard-val">${pct}%</div></div>
+  </div>
+
+  <!-- CONFIG ÁGUA E ENERGIA DO PRÉDIO -->
+  <div class="predio-config">
+    <div style="font-size:13px;font-weight:700;color:${cor};width:100%;margin-bottom:4px">💧 Água & ⚡ Energia do Prédio — ${labelMes(mesSel)}</div>
+    <div class="pc-campo"><div class="pc-label">💧 Conta Total de Água (R$)</div>
+      <input class="pc-input" type="number" step="0.01" value="${pc.conta_agua||''}" placeholder="0,00" onchange="setPredioConfig('${predio.id}','conta_agua',this.value)"></div>
+    <div class="pc-campo"><div class="pc-label">Total de Cotas do Prédio</div>
+      <input class="pc-input" type="number" step="0.5" value="${pc.total_cotas||''}" placeholder="Ex: 19" onchange="setPredioConfig('${predio.id}','total_cotas',this.value)"></div>
+    <div class="pc-campo"><div class="pc-label">⚡ Conta Total de Energia (R$)</div>
+      <input class="pc-input" type="number" step="0.01" value="${pc.conta_energia_total||''}" placeholder="0,00" onchange="setPredioConfig('${predio.id}','conta_energia_total',this.value)"></div>
+    <div class="pc-campo"><div class="pc-label">Outras Despesas do Prédio (R$)</div>
+      <input class="pc-input" type="number" step="0.01" value="${pc.outras_despesas||''}" placeholder="0,00" onchange="setPredioConfig('${predio.id}','outras_despesas',this.value)"></div>
+    <button class="btn-ratear" onclick="ratearAgua('${predio.id}')">💧 Ratear Água</button>
+    <button class="btn-ratear" style="background:#e67e22" onclick="ratearEnergia('${predio.id}')">⚡ Ratear Energia</button>
+  </div>`;
+
+  // Unidades
+  predio.unidades&&predio.unidades.forEach(u=>{
+    html+=renderUnidade(predio,u,cor);
+  });
+
+  area.innerHTML=html;
+}
+
+// ===== RATEIO ÁGUA =====
+function ratearAgua(predioId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const pk=`predio_${predioId}`;
+  const pc=dados.meses[pk]||{};
+  const conta=parseFloat(pc.conta_agua)||0;
+  const totalCotas=parseFloat(pc.total_cotas)||0;
+  if(!conta||!totalCotas){toast('Preencha a conta de água e o total de cotas!',true);return;}
+  const valorCota=conta/totalCotas;
+  p.unidades&&p.unidades.forEach(u=>{
+    const cotas=parseFloat(u.locatario&&u.locatario.cotas_agua)||0;
+    if(cotas>0){
+      const mk=`${predioId}__${u.id}__${mesSel}`;
+      if(!dados.meses[mk])dados.meses[mk]={};
+      dados.meses[mk].agua_valor=Math.round(valorCota*cotas*100)/100;
+    }
+  });
+  sv();renderContent();toast('💧 Água rateada com sucesso!');
+}
+
+// ===== RATEIO ENERGIA =====
+function ratearEnergia(predioId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const pk=`predio_${predioId}`;
+  const pc=dados.meses[pk]||{};
+  const conta=parseFloat(pc.conta_energia_total)||0;
+  if(!conta){toast('Preencha a conta total de energia!',true);return;}
+  p.unidades&&p.unidades.forEach(u=>{
+    if(u.energia_tipo==='percentual'){
+      const pct=parseFloat(u.energia_pct)||0;
+      if(pct>0){
+        const mk=`${predioId}__${u.id}__${mesSel}`;
+        if(!dados.meses[mk])dados.meses[mk]={};
+        dados.meses[mk].energia_valor=Math.round(conta*pct/100*100)/100;
+        dados.meses[mk].energia_total=conta;
+      }
+    }
+  });
+  sv();renderContent();toast('⚡ Energia rateada com sucesso!');
+}
+
+function setPredioConfig(predioId,campo,val){
+  const pk=`predio_${predioId}`;
+  if(!dados.meses[pk])dados.meses[pk]={};
+  dados.meses[pk][campo]=parseFloat(val)||0;
+  sv();
+}
+
+// ===== CALCULAR TOTAL =====
+function calcTotal(predio,u,m){
+  let t=(parseFloat(u.aluguel)||0)+(parseFloat(u.condominio)||0);
+  t+=parseFloat(m.agua_valor)||0;
+  t+=parseFloat(m.iptu)||0;
+  t+=parseFloat(m.lixo)||0;
+  t+=parseFloat(m.outros)||0;
+  if(u.energia_tipo==='percentual')t+=parseFloat(m.energia_valor)||0;
+  if(m.extras)m.extras.forEach(e=>t+=parseFloat(e.valor)||0);
+  return t;
+}
+
+// ===== RENDER UNIDADE =====
+function renderUnidade(predio, u, cor) {
+  const mk = `${predio.id}__${u.id}__${mesSel}`;
+  const m = dados.meses[mk] || {};
+  const travado = m.travado || false;
+  const lct = u.locatario || {};
+  const loc = u.locador || {};
+
+  const valAluguel = parseFloat(u.aluguel)||0;
+  const valCond = parseFloat(u.condominio)||0;
+  const valAgua = parseFloat(m.agua_valor)||0;
+  const valIPTU = parseFloat(m.iptu)||0;
+  const valLixo = parseFloat(m.lixo)||0;
+  const valEnergia = u.energia_tipo==='percentual' ? (parseFloat(m.energia_valor)||0) : 0;
+  const valOutros = parseFloat(m.outros)||0;
+  const extrasArr = m.extras || [];
+  const valExtras = extrasArr.reduce((s,e)=>s+(parseFloat(e.valor)||0),0);
+  const total = valAluguel+valCond+valAgua+valIPTU+valLixo+valEnergia+valOutros+valExtras;
+
+  const pagamentos = m.pagamentos || [];
+  const totalPago = pagamentos.reduce((s,pg)=>s+(parseFloat(pg.valor)||0),0);
+  const quitado = totalPago >= total && total > 0;
+  const saldo = Math.max(0, total - totalPago);
+
+  const dv = parseDateVenc(lct.vencimento_contrato||'');
+  const hoje = new Date(), em60 = new Date(); em60.setDate(hoje.getDate()+60);
+  let badge = '';
+  if(dv&&dv<=hoje) badge=`<span style="background:#ffebee;color:#c62828;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:8px">VENCIDO</span>`;
+  else if(dv&&dv<=em60) badge=`<span style="background:#fff8e1;color:#795548;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:8px">Vence em breve</span>`;
+
+  const dis = travado ? 'pointer-events:none;opacity:.55;' : '';
+
+  // helpers
+  const sec = (label) => `<div style="font-size:11px;font-weight:700;color:#444;letter-spacing:.8px;text-transform:uppercase;margin:14px 0 8px;padding-bottom:5px;border-bottom:2px solid #e0e0e0">${label}</div>`;
+
+  const campo = (label, val, onchange, type='text', extra='') =>
+    `<div style="display:flex;flex-direction:column;gap:3px">
+      <label style="font-size:11px;color:#555;font-weight:600">${label}</label>
+      <input type="${type}" value="${esc(String(val||''))}" onchange="${onchange}" ${extra}
+        style="padding:7px 10px;border:1px solid #e0e0e0;border-radius:7px;font-size:13px;outline:none;background:#fff;width:100%;font-family:inherit"
+        onfocus="this.style.borderColor='${cor}'" onblur="this.style.borderColor='#e0e0e0'">
+    </div>`;
+
+  const campoNum = (label, val, onchange) =>
+    `<div style="display:flex;flex-direction:column;gap:3px">
+      <label style="font-size:11px;color:#555;font-weight:600">${label}</label>
+      <div style="display:flex;align-items:center;border:1px solid #e0e0e0;border-radius:7px;overflow:hidden;background:#fff"
+        onfocusin="this.style.borderColor='${cor}'" onfocusout="this.style.borderColor='#e0e0e0'">
+        <span style="padding:7px 8px;font-size:12px;color:#aaa;background:#fafafa;border-right:1px solid #e0e0e0">R$</span>
+        <input type="number" step="0.01" value="${val||0}" onchange="${onchange}"
+          style="flex:1;padding:7px 8px;border:none;outline:none;font-size:13px;background:transparent;font-family:inherit">
+      </div>
+    </div>`;
+
+  const campoSelect = (label, options, selected, onchange) =>
+    `<div style="display:flex;flex-direction:column;gap:3px">
+      <label style="font-size:11px;color:#555;font-weight:600">${label}</label>
+      <select onchange="${onchange}" style="padding:7px 10px;border:1px solid #e0e0e0;border-radius:7px;font-size:13px;outline:none;background:#fff;font-family:inherit">
+        ${options.map(o=>`<option value="${o.v}" ${o.v===selected?'selected':''}>${o.l}</option>`).join('')}
+      </select>
+    </div>`;
+
+  // extras
+  const extrasHtml = extrasArr.map((e,i) =>
+    `<div style="display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:end;margin-bottom:6px">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <label style="font-size:11px;color:#555;font-weight:600">Descrição</label>
+        <input value="${esc(e.nome||'')}" onchange="setExtra('${predio.id}','${u.id}',${i},'nome',this.value)" placeholder="Ex: Multa, Seguro..."
+          style="padding:7px 10px;border:1px solid #e0e0e0;border-radius:7px;font-size:13px;outline:none;width:100%">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <label style="font-size:11px;color:#555;font-weight:600">Valor (R$)</label>
+        <div style="display:flex;align-items:center;border:1px solid #e0e0e0;border-radius:7px;overflow:hidden;background:#fff">
+          <span style="padding:7px 6px;font-size:11px;color:#aaa;background:#fafafa;border-right:1px solid #e0e0e0">R$</span>
+          <input type="number" step="0.01" value="${e.valor||0}" onchange="setExtra('${predio.id}','${u.id}',${i},'valor',this.value)"
+            style="width:90px;padding:7px 8px;border:none;outline:none;font-size:13px">
+        </div>
+      </div>
+      <button onclick="removerExtra('${predio.id}','${u.id}',${i})"
+        style="padding:7px 10px;background:#ffebee;color:#c62828;border:none;border-radius:7px;cursor:pointer;font-size:14px;font-weight:700;align-self:end">×</button>
+    </div>`
+  ).join('');
+
+  // pagamentos
+  const pagHtml = pagamentos.map((pg,i) =>
+    `<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end;margin-bottom:6px">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <label style="font-size:11px;color:#555;font-weight:600">Data</label>
+        <input type="date" value="${pg.data||''}" onchange="setPagamento('${predio.id}','${u.id}',${i},'data',this.value)"
+          style="padding:7px 10px;border:1px solid #e0e0e0;border-radius:7px;font-size:13px;outline:none;background:#fff">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <label style="font-size:11px;color:#555;font-weight:600">Valor pago (R$)</label>
+        <div style="display:flex;align-items:center;border:1px solid #e0e0e0;border-radius:7px;overflow:hidden;background:#fff">
+          <span style="padding:7px 6px;font-size:11px;color:#aaa;background:#fafafa;border-right:1px solid #e0e0e0">R$</span>
+          <input type="number" step="0.01" value="${pg.valor||0}" onchange="setPagamento('${predio.id}','${u.id}',${i},'valor',this.value)"
+            style="flex:1;padding:7px 8px;border:none;outline:none;font-size:13px">
+        </div>
+      </div>
+      <button onclick="removerPagamento('${predio.id}','${u.id}',${i})"
+        style="padding:7px 10px;background:#ffebee;color:#c62828;border:none;border-radius:7px;cursor:pointer;font-size:14px;font-weight:700;align-self:end">×</button>
+    </div>`
+  ).join('');
+
+  return `<div style="background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:20px;overflow:hidden" id="card-${u.id}">
+
+    <!-- HEADER -->
+    <div style="background:${cor};padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-size:17px;font-weight:700;color:#fff">${u.numero}${badge}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.8)">${lct.nome||'Sem locatário'} · ${labelMes(mesSel)}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button onclick="travarUnidade('${predio.id}','${u.id}')" style="padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">${travado?'🔓 Destravar':'🔒 Travar'}</button>
+        <button onclick="enviarCobranca('${predio.id}','${u.id}')" style="padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:#27ae60;color:#fff">📱 Cobrar</button>
+        <button onclick="gerarRecibo('${predio.id}','${u.id}')" style="padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:#2980b9;color:#fff">🧾 Recibo</button>
+        <button onclick="abrirContrato('${predio.id}','${u.id}')" style="padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:#8e44ad;color:#fff">📋 Contrato</button>
+        <button onclick="abrirNotificacao('${predio.id}','${u.id}')" style="padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:#e67e22;color:#fff">📝 Notificação</button>
+        <button onclick="excluirUnidade('${predio.id}','${u.id}')" style="padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:#c0392b;color:#fff">🗑</button>
+      </div>
+    </div>
+
+    <!-- CORPO -->
+    <div style="${dis}display:grid;grid-template-columns:1fr 1fr;gap:0">
+
+      <!-- COLUNA ESQUERDA: DADOS -->
+      <div style="padding:18px 20px;border-right:1px solid #f0f0f0">
+
+        ${sec('Dados do Locatário')}
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px">
+          ${campo('Nome completo', lct.nome, `setSub('${predio.id}','${u.id}','locatario','nome',this.value)`)}
+          ${campo('CPF', lct.cpf, `setSub('${predio.id}','${u.id}','locatario','cpf',this.value)`)}
+          ${campo('RG', lct.rg, `setSub('${predio.id}','${u.id}','locatario','rg',this.value)`)}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px">
+          ${campo('Telefone / WhatsApp', lct.tel, `setSub('${predio.id}','${u.id}','locatario','tel',this.value)`)}
+          ${campo('E-mail', lct.email, `setSub('${predio.id}','${u.id}','locatario','email',this.value)`)}
+          ${campo('Endereço', lct.endereco, `setSub('${predio.id}','${u.id}','locatario','endereco',this.value)`)}
+        </div>
+
+        ${sec('Imóvel e Contrato')}
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px">
+          ${campo('Vencimento do Contrato', lct.vencimento_contrato, `setSub('${predio.id}','${u.id}','locatario','vencimento_contrato',this.value)`, 'text')}
+          ${campo('Data de Assinatura', lct.data_assinatura, `setSub('${predio.id}','${u.id}','locatario','data_assinatura',this.value)`, 'text')}
+          ${campoNum('Caução (R$)', lct.caucao_valor, `setSub('${predio.id}','${u.id}','locatario','caucao_valor',this.value)`)}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px">
+          ${campo('EDP', lct.instalacao_edp, `setSub('${predio.id}','${u.id}','locatario','instalacao_edp',this.value)`)}
+          ${campo('CESAN', lct.matricula_cesan, `setSub('${predio.id}','${u.id}','locatario','matricula_cesan',this.value)`)}
+          ${campo('Cotas de Água', lct.cotas_agua||1, `setSub('${predio.id}','${u.id}','locatario','cotas_agua',this.value)`, 'number')}
+        </div>
+
+        ${sec('Locador')}
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+          ${campo('Nome do Locador', loc.nome, `setSub('${predio.id}','${u.id}','locador','nome',this.value)`)}
+          ${campo('CPF', loc.cpf, `setSub('${predio.id}','${u.id}','locador','cpf',this.value)`)}
+          ${campo('Telefone', loc.tel, `setSub('${predio.id}','${u.id}','locador','tel',this.value)`)}
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: LANÇAMENTOS -->
+      <div style="padding:18px 20px">
+
+        ${sec('Lançamentos — ' + labelMes(mesSel))}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px">
+          ${campoNum('Aluguel', valAluguel, `setValor('${predio.id}','${u.id}','aluguel',this.value)`)}
+          ${campoNum('Condomínio', valCond, `setValor('${predio.id}','${u.id}','condominio',this.value)`)}
+          ${campoNum('Água', valAgua, `setMes('${predio.id}','${u.id}','agua_valor',this.value)`)}
+          ${campoNum('IPTU', valIPTU, `setMes('${predio.id}','${u.id}','iptu',this.value)`)}
+          ${campoNum('Taxa de Lixo', valLixo, `setMes('${predio.id}','${u.id}','lixo',this.value)`)}
+          ${campoNum('Outros', valOutros, `setMes('${predio.id}','${u.id}','outros',this.value)`)}
+        </div>
+
+        <!-- Energia -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          ${campoSelect('Energia', [{v:'transferida',l:'Transferida (direto)'},{v:'percentual',l:'% da conta'}], u.energia_tipo, `setValor('${predio.id}','${u.id}','energia_tipo',this.value)`)}
+          ${u.energia_tipo==='percentual'
+            ? campo('% da Conta', u.energia_pct||0, `setValor('${predio.id}','${u.id}','energia_pct',this.value)`, 'number')
+            : `<div style="display:flex;align-items:flex-end;padding-bottom:8px"><span style="font-size:12px;color:#aaa">Conta transferida ao locatário</span></div>`}
+        </div>
+        ${u.energia_tipo==='percentual' && valEnergia>0
+          ? `<div style="background:#f0f9f4;border-radius:8px;padding:8px 12px;font-size:13px;color:#1a6b4a;font-weight:600;margin-bottom:10px">⚡ Valor calculado: R$ ${fmtR(valEnergia)}</div>`
+          : ''}
+
+        <!-- Itens extras -->
+        ${extrasHtml}
+        <button onclick="adicionarExtra('${predio.id}','${u.id}')"
+          style="font-size:12px;color:${cor};background:none;border:1px dashed ${cor};border-radius:7px;cursor:pointer;padding:6px 14px;font-weight:600;width:100%;margin-bottom:10px">
+          + Adicionar item extra
+        </button>
+
+        <!-- TOTAL -->
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafb;border-radius:10px;padding:12px 16px;margin-bottom:14px">
+          <span style="font-size:14px;font-weight:700;color:#333">TOTAL DO MÊS</span>
+          <span style="font-size:22px;font-weight:700;color:${cor}">R$ ${fmtR(total)}</span>
+        </div>
+
+        ${sec('Pagamentos Recebidos')}
+        ${pagHtml}
+        <button onclick="adicionarPagamento('${predio.id}','${u.id}')"
+          style="font-size:12px;color:${cor};background:none;border:1px dashed ${cor};border-radius:7px;cursor:pointer;padding:6px 14px;font-weight:600;width:100%;margin-bottom:10px">
+          + Adicionar pagamento
+        </button>
+
+        <!-- SALDO -->
+        <div style="border-radius:10px;padding:12px 16px;background:${quitado?'#e8f5ee':'#fff5f5'};display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:${quitado?'#1a6b4a':'#c62828'}">${quitado?'✓ QUITADO':'Saldo em aberto'}</div>
+            <div style="font-size:11px;color:#999;margin-top:2px">Recebido: R$ ${fmtR(totalPago)}</div>
+          </div>
+          <span style="font-size:20px;font-weight:700;color:${quitado?'#1a6b4a':'#c62828'}">R$ ${fmtR(saldo)}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ===== PAGAMENTOS PARCELADOS =====
+function adicionarPagamento(predioId, unidId) {
+  const mk = `${predioId}__${unidId}__${mesSel}`;
+  if(!dados.meses[mk]) dados.meses[mk] = {};
+  if(!dados.meses[mk].pagamentos) dados.meses[mk].pagamentos = [];
+  dados.meses[mk].pagamentos.push({data: new Date().toISOString().split('T')[0], valor: 0});
+  sv(); renderContent();
+}
+function removerPagamento(predioId, unidId, idx) {
+  const mk = `${predioId}__${unidId}__${mesSel}`;
+  if(!dados.meses[mk]||!dados.meses[mk].pagamentos) return;
+  dados.meses[mk].pagamentos.splice(idx, 1);
+  sv(); renderContent();
+}
+function setPagamento(predioId, unidId, idx, campo, val) {
+  const mk = `${predioId}__${unidId}__${mesSel}`;
+  if(!dados.meses[mk]||!dados.meses[mk].pagamentos) return;
+  dados.meses[mk].pagamentos[idx][campo] = campo==='valor' ? (parseFloat(val)||0) : val;
+  sv();
+}
+
+// ===== EXTRAS POR UNIDADE =====
+function adicionarExtra(predioId, unidId) {
+  const mk = `${predioId}__${unidId}__${mesSel}`;
+  if(!dados.meses[mk]) dados.meses[mk] = {};
+  if(!dados.meses[mk].extras) dados.meses[mk].extras = [];
+  dados.meses[mk].extras.push({nome: '', valor: 0});
+  sv(); renderContent();
+}
+function removerExtra(predioId, unidId, idx) {
+  const mk = `${predioId}__${unidId}__${mesSel}`;
+  if(!dados.meses[mk]||!dados.meses[mk].extras) return;
+  dados.meses[mk].extras.splice(idx, 1);
+  sv(); renderContent();
+}
+function setExtra(predioId, unidId, idx, campo, val) {
+  const mk = `${predioId}__${unidId}__${mesSel}`;
+  if(!dados.meses[mk]||!dados.meses[mk].extras) return;
+  dados.meses[mk].extras[idx][campo] = campo==='valor' ? (parseFloat(val)||0) : val;
+  sv();
+}
+
+
+// ===== PRÉDIO CRUD =====
+function abrirModalPredio(){editandoPredioId=null;document.getElementById('mp-nome').value='';document.getElementById('mp-end').value='';document.getElementById('mp-titulo').textContent='Novo Prédio';document.getElementById('modal-predio').classList.add('aberto');}
+function editarPredio(id){const p=dados.predios.find(x=>x.id===id);if(!p)return;editandoPredioId=id;document.getElementById('mp-nome').value=p.nome;document.getElementById('mp-end').value=p.endereco||'';document.getElementById('mp-titulo').textContent='Editar Prédio';document.getElementById('modal-predio').classList.add('aberto');}
+function salvarPredio(){
+  const nome=document.getElementById('mp-nome').value.trim();if(!nome){alert('Digite o nome!');return;}
+  const end=document.getElementById('mp-end').value.trim();
+  if(editandoPredioId){const p=dados.predios.find(x=>x.id===editandoPredioId);if(p){p.nome=nome;p.endereco=end;}}
+  else{const p={id:'p'+Date.now(),nome,endereco:end,unidades:[]};dados.predios.push(p);abaPredioId=p.id;}
+  sv();renderTabs();renderContent();fecharModal('modal-predio');
+}
+function limparMes(predioId){
+  if(!confirm(`Limpar lançamentos de ${labelMes(mesSel)}?`))return;
+  const p=dados.predios.find(x=>x.id===predioId);if(!p)return;
+  p.unidades.forEach(u=>delete dados.meses[`${predioId}__${u.id}__${mesSel}`]);
+  sv();renderContent();toast('Mês limpo!');
+}
+function abrirModalUnidade(predioId){predioUnidadeId=predioId;document.getElementById('mu-numero').value='';document.getElementById('modal-unidade').classList.add('aberto');}
+function salvarNovaUnidade(){
+  const num=document.getElementById('mu-numero').value.trim();if(!num){alert('Digite o número!');return;}
+  const p=dados.predios.find(x=>x.id===predioUnidadeId);if(!p)return;
+  p.unidades=p.unidades||[];
+  p.unidades.push({id:'u'+Date.now(),numero:num,locador:{nome:'',cpf:'',rg:'',tel:'',email:'',endereco:''},locatario:{nome:'',cpf:'',rg:'',tel:'',email:'',endereco:'',instalacao_edp:'',matricula_cesan:'',cotas_agua:1,data_assinatura:'',vencimento_contrato:'',caucao_tipo:'avista',caucao_valor:'',obs:''},aluguel:0,condominio:0,energia_tipo:'transferida',energia_pct:0});
+  sv();renderContent();fecharModal('modal-unidade');
+}
+function excluirUnidade(predioId,unidId){
+  const s=prompt('Senha para excluir:');if(s!==SENHA){toast('Senha incorreta!',true);return;}
+  if(!confirm('Excluir esta unidade? Ação irreversível!'))return;
+  const p=dados.predios.find(x=>x.id===predioId);if(!p)return;
+  p.unidades=p.unidades.filter(u=>u.id!==unidId);
+  sv();renderContent();toast('Unidade excluída!');
+}
+
+// ===== PAINEL =====
+function renderPainel(area){
+  let html=`<div style="font-size:20px;font-weight:700;color:var(--verde);margin-bottom:20px">📊 Painel — ${labelMes(mesSel)}</div>`;
+  let tG=0,rG=0;
+  dados.predios.forEach((p,i)=>{
+    const cor=CORES[i%CORES.length];
+    let tP=0,rP=0,linhas='';
+    p.unidades&&p.unidades.forEach(u=>{
+      const mk=`${p.id}__${u.id}__${mesSel}`;
+      const m=dados.meses[mk]||{};
+      const t=calcTotal(p,u,m);if(!t)return;
+      const pg=m.quitado?t:(parseFloat(m.pago)||0);
+      tP+=t;rP+=pg;
+      const st=m.quitado?`<span style="color:var(--verde);font-weight:600">✓ Pago</span>`:pg>0?`<span style="color:var(--amarelo);font-weight:600">Parcial — falta R$ ${fmtR(t-pg)}</span>`:`<span style="color:var(--vermelho);font-weight:600">Em aberto</span>`;
+      linhas+=`<div class="painel-linha"><span>${u.numero} — ${u.locatario&&u.locatario.nome||'—'}</span>${st}</div>`;
+    });
+    if(!linhas)return;
+    tG+=tP;rG+=rP;
+    const pct=tP>0?Math.round(rP/tP*100):0;
+    html+=`<div class="fech-card"><div class="fech-titulo" style="color:${cor}">${p.nome}</div>
+      <div class="barra"><div class="barra-fill" style="width:${pct}%;background:${cor}"></div></div>
+      <div style="font-size:12px;color:#6b7280;margin-bottom:12px">${pct}% · R$ ${fmtR(rP)} de R$ ${fmtR(tP)}</div>${linhas}</div>`;
+  });
+  const pG=tG>0?Math.round(rG/tG*100):0;
+  html=`<div class="resumo-grid">
+    <div class="rcard"><div class="rcard-label">Total Geral</div><div class="rcard-val">R$ ${fmtR(tG)}</div></div>
+    <div class="rcard"><div class="rcard-label">Recebido</div><div class="rcard-val">R$ ${fmtR(rG)}</div></div>
+    <div class="rcard"><div class="rcard-label">A Receber</div><div class="rcard-val" style="color:var(--vermelho)">R$ ${fmtR(tG-rG)}</div></div>
+    <div class="rcard"><div class="rcard-label">Desempenho</div><div class="rcard-val">${pG}%</div><div class="barra"><div class="barra-fill" style="width:${pG}%;background:var(--verde)"></div></div></div>
+  </div>`+html;
+  area.innerHTML=html;
+}
+
+// ===== FECHAMENTO =====
+function renderFechamento(area){
+  let html=`<div style="font-size:18px;font-weight:700;color:var(--verde);margin-bottom:16px">📈 Fechamento — ${labelMes(mesSel)}</div>`;
+  let totalGeralRec=0, totalGeralInad=0, totalGeralDesp=0;
+
+  dados.predios.forEach((p,i)=>{
+    const cor=CORES[i%CORES.length];
+    const pk=`predio_${p.id}`;
+    const pc=dados.meses[pk]||{};
+    const prevMes=mesPrev(mesSel);
+    const saldoAnt=parseFloat((dados.meses[`fundo_${p.id}_${prevMes}`]||{}).saldo)||0;
+    const despList=pc.despesas||[];
+
+    // Acumular por categoria apenas o que foi recebido (proporcional)
+    let rAlug=0,rCond=0,rAgua=0,rEnerg=0,rIPTU=0,rLixo=0,rOut=0,rExt=0;
+    let totalRec=0,totalInad=0,totalFat=0;
+
+    p.unidades&&p.unidades.forEach(u=>{
+      const mk=`${p.id}__${u.id}__${mesSel}`;
+      const m=dados.meses[mk]||{};
+      const pags=(m.pagamentos||[]).reduce((s,pg)=>s+(parseFloat(pg.valor)||0),0);
+      const pagoLegado=m.quitado?calcTotal(p,u,m):(parseFloat(m.pago)||0);
+      const recUnid=pags>0?pags:pagoLegado;
+      const tUnid=calcTotal(p,u,m);
+      const prop=(tUnid>0&&recUnid>0)?Math.min(recUnid/tUnid,1):0;
+
+      totalFat+=tUnid;
+      totalRec+=recUnid;
+      totalInad+=Math.max(0,tUnid-recUnid);
+
+      rAlug  +=(parseFloat(u.aluguel)||0)*prop;
+      rCond  +=(parseFloat(u.condominio)||0)*prop;
+      rAgua  +=(parseFloat(m.agua_valor)||0)*prop;
+      const energ=u.energia_tipo==='percentual'?(parseFloat(m.energia_valor)||0):0;
+      rEnerg +=energ*prop;
+      rIPTU  +=(parseFloat(m.iptu)||0)*prop;
+      rLixo  +=(parseFloat(m.lixo)||0)*prop;
+      rOut   +=(parseFloat(m.outros)||0)*prop;
+      const exts=(m.extras||[]).reduce((s,e)=>s+(parseFloat(e.valor)||0),0);
+      rExt   +=exts*prop;
+    });
+
+    const totalDesp=despList.reduce((s,d)=>s+(parseFloat(d.valor)||0),0);
+    // Fundo = condomínio recebido + saldo anterior - despesas
+    const rCondTotal = rCond; // condomínio proporcional ao que foi pago
+    const totalDisp = rCondTotal + saldoAnt;
+    const saldoCond = totalDisp - totalDesp;
+    const fk=`fundo_${p.id}_${mesSel}`;
+    if(!dados.meses[fk])dados.meses[fk]={};
+    dados.meses[fk].saldo=saldoCond; sv();
+    totalGeralRec+=totalRec;
+    totalGeralInad+=totalInad;
+    totalGeralDesp+=totalDesp;
+
+    const S='padding:6px 16px;font-size:13px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center';
+    const row=(label,val,corV='#333',bold=false,neg=false,bg='transparent')=>
+      val>0?`<div style="${S};background:${bg}">
+        <span style="color:#444;font-weight:${bold?'600':'400'}">${label}</span>
+        <span style="color:${corV};font-weight:${bold?'700':'500'};margin-left:24px;white-space:nowrap">${neg?'− ':''}R$ ${fmtR(val)}</span>
+      </div>`:'';
+    const sec=(label)=>
+      `<div style="padding:5px 16px 3px;font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.8px;background:#f7f7f7;border-bottom:1px solid #eee">${label}</div>`;
+
+    const despHTML=despList.map((d,idx)=>`
+      <div style="${S}">
+        <input value="${esc(d.nome||'')}" onchange="setDespFech('${p.id}',${idx},'nome',this.value)" placeholder="Descrição"
+          style="flex:1;border:none;outline:none;font-size:13px;color:#444;background:transparent">
+        <div style="display:flex;align-items:center;gap:8px;margin-left:16px">
+          <div style="display:flex;align-items:center;border:1px solid #e0e0e0;border-radius:5px;overflow:hidden">
+            <span style="padding:2px 5px;font-size:10px;color:#aaa;background:#f5f5f5;border-right:1px solid #e0e0e0">R$</span>
+            <input type="number" step="0.01" value="${d.valor||0}" onchange="setDespFech('${p.id}',${idx},'valor',this.value)"
+              style="width:80px;padding:2px 6px;border:none;outline:none;font-size:13px;text-align:right">
+          </div>
+          <button onclick="remDespFech('${p.id}',${idx})" style="border:none;background:none;color:#e53935;font-size:16px;cursor:pointer;padding:0 2px">×</button>
+        </div>
+      </div>`).join('');
+
+    html+=`<div style="background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);margin-bottom:14px;overflow:hidden;max-width:560px">
+      <div style="background:${cor};padding:10px 16px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:15px;font-weight:700;color:#fff">${p.nome}</span>
+        <span style="font-size:12px;color:rgba(255,255,255,.7)">— ${labelMes(mesSel)}</span>
+      </div>
+
+      ${sec('Recebimentos')}
+      ${row('Aluguel recebido',      rAlug,  '#1a6b4a')}
+      ${row('Condomínio recebido',   rCond,  '#1a6b4a')}
+      ${row('Água recebida',         rAgua,  '#1a6b4a')}
+      ${row('Energia recebida',      rEnerg, '#1a6b4a')}
+      ${row('IPTU recebido',         rIPTU,  '#1a6b4a')}
+      ${row('Taxa de Lixo recebida', rLixo,  '#1a6b4a')}
+      ${row('Extras recebidos',      rExt,   '#1a6b4a')}
+      ${row('Outros recebidos',      rOut,   '#1a6b4a')}
+      ${row('Total recebido',        totalRec,'#1a6b4a',true,false,'#f0f9f4')}
+      ${totalInad>0?row('Inadimplência',totalInad,'#c62828',true,false,'#fff5f5'):''}
+
+      ${sec('Despesas')}
+      ${despHTML}
+      <div style="padding:8px 16px;border-bottom:1px solid #f0f0f0">
+        <button onclick="addDespFech('${p.id}')"
+          style="font-size:12px;color:${cor};background:none;border:1px dashed ${cor};border-radius:6px;padding:5px 14px;cursor:pointer;font-weight:600;width:100%">
+          + Adicionar despesa
+        </button>
+      </div>
+      ${totalDesp>0?row('Total despesas',totalDesp,'#c62828',true,true,'#fff5f5'):''}
+
+      ${sec('Fundo de Condomínio')}
+      ${row('Condomínio recebido',rCondTotal,'#1a6b4a')}
+      ${saldoAnt>0?row('(+) Saldo anterior ('+labelMes(prevMes)+')',saldoAnt,'#1a6b4a'):''}
+      ${row('Total disponível',totalDisp,'#1a6b4a',true,false,'#f0f9f4')}
+      ${totalDesp>0?row('(−) Despesas do prédio',totalDesp,'#c62828',false,true):''}
+      <div style="${S};background:${saldoCond>=0?'#e8f5ee':'#fff5f5'}">
+        <span style="font-size:14px;font-weight:700;color:${saldoCond>=0?'#1a6b4a':'#c62828'}">Saldo para próximo mês</span>
+        <span style="font-size:14px;font-weight:700;color:${saldoCond>=0?'#1a6b4a':'#c62828'};white-space:nowrap">R$ ${fmtR(saldoCond)}</span>
+      </div>
+      <div style="padding:5px 16px;font-size:11px;color:#aaa;background:#fafafa;border-top:1px solid #f0f0f0">
+        → Transferido automaticamente para ${labelMes(mesSel).replace(MESES_NOME[parseInt(mesSel.split('-')[1])-1],MESES_NOME[parseInt(mesSel.split('-')[1])%12]||'próximo mês')}
+      </div>
+    </div>`;
+  });
+
+  const resultado=totalGeralRec-totalGeralDesp;
+  html=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px">
+    <div class="rcard"><div class="rcard-label">Total Recebido</div><div class="rcard-val" style="color:#1a6b4a">R$ ${fmtR(totalGeralRec)}</div></div>
+    <div class="rcard"><div class="rcard-label">Inadimplência</div><div class="rcard-val" style="color:var(--vermelho)">R$ ${fmtR(totalGeralInad)}</div></div>
+    <div class="rcard"><div class="rcard-label">Total Despesas</div><div class="rcard-val" style="color:var(--vermelho)">R$ ${fmtR(totalGeralDesp)}</div></div>
+    <div class="rcard"><div class="rcard-label">Resultado</div><div class="rcard-val" style="color:${resultado>=0?'#1a6b4a':'var(--vermelho)'}">R$ ${fmtR(resultado)}</div></div>
+  </div>`+html;
+  area.innerHTML=html;
+}
+
+function addDespFech(predioId){
+  const pk=`predio_${predioId}`;
+  if(!dados.meses[pk])dados.meses[pk]={};
+  if(!dados.meses[pk].despesas)dados.meses[pk].despesas=[];
+  dados.meses[pk].despesas.push({nome:'',valor:0});
+  sv();renderContent();
+}
+function remDespFech(predioId,idx){
+  const pk=`predio_${predioId}`;
+  if(!dados.meses[pk]||!dados.meses[pk].despesas)return;
+  dados.meses[pk].despesas.splice(idx,1);
+  sv();renderContent();
+}
+function setDespFech(predioId,idx,campo,val){
+  const pk=`predio_${predioId}`;
+  if(!dados.meses[pk]||!dados.meses[pk].despesas)return;
+  dados.meses[pk].despesas[idx][campo]=campo==='valor'?(parseFloat(val)||0):val;
+  sv();
+}
+
+// ===== WHATSAPP =====
+function enviarCobranca(predioId,unidId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const u=p&&p.unidades.find(x=>x.id===unidId);
+  if(!u)return;
+  const mk=`${predioId}__${unidId}__${mesSel}`;
+  const m=dados.meses[mk]||{};
+  const total=calcTotal(p,u,m);
+  const pago=m.quitado?total:(parseFloat(m.pago)||0);
+  const saldo=total-pago;
+  const nome=(u.locatario&&u.locatario.nome)||'Prezado(a)';
+  const tel=(u.locatario&&u.locatario.tel||'').replace(/\D/g,'');
+  const hoje=new Date().toLocaleDateString('pt-BR');
+
+  let itens='';
+  if(parseFloat(u.aluguel)>0)itens+=`\n• Aluguel: R$ ${fmtR(parseFloat(u.aluguel))}`;
+  if(parseFloat(u.condominio)>0)itens+=`\n• Condomínio: R$ ${fmtR(parseFloat(u.condominio))}`;
+  if(parseFloat(m.agua_valor)>0)itens+=`\n• Água: R$ ${fmtR(parseFloat(m.agua_valor))}`;
+  if(u.energia_tipo==='percentual'&&parseFloat(m.energia_valor)>0)itens+=`\n• Energia (${u.energia_pct||0}%): R$ ${fmtR(parseFloat(m.energia_valor))}`;
+  if(parseFloat(m.iptu)>0)itens+=`\n• IPTU: R$ ${fmtR(parseFloat(m.iptu))}`;
+  if(parseFloat(m.lixo)>0)itens+=`\n• Taxa de Lixo: R$ ${fmtR(parseFloat(m.lixo))}`;
+  if(parseFloat(m.outros)>0)itens+=`\n• Outros: R$ ${fmtR(parseFloat(m.outros))}`;
+
+  const msg=`Prezado(a) *${nome}*,\n\nEsperamos que esteja bem! 😊\n\nSegue abaixo o demonstrativo referente ao mês de *${labelMes(mesSel)}* — *${p.nome}, ${u.numero}*:${itens}\n\n*Total: R$ ${fmtR(total)}*${pago>0&&!m.quitado?`\n*Já pago: R$ ${fmtR(pago)}*\n*Saldo em aberto: R$ ${fmtR(saldo)}*`:''}\n\nO pagamento deverá ser efetuado até o dia *05*, via PIX: lucienemaurapsicanalise@gmail.com\n\nQualquer dúvida, estamos à disposição!\n\nAtenciosamente,\n*Afrânio Melo & Luciene Maura*\n(27) 99834-1799`;
+  if(tel)window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`,'_blank');
+  else{navigator.clipboard&&navigator.clipboard.writeText(msg);toast('Número não cadastrado. Mensagem copiada!');}
+}
+
+function gerarRecibo(predioId,unidId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const u=p&&p.unidades.find(x=>x.id===unidId);
+  if(!u)return;
+  const mk=`${predioId}__${unidId}__${mesSel}`;
+  const m=dados.meses[mk]||{};
+  const total=calcTotal(p,u,m);
+  const pago=m.quitado?total:(parseFloat(m.pago)||0);
+  const saldo=total-pago;
+  const nome=(u.locatario&&u.locatario.nome)||'—';
+  const tel=(u.locatario&&u.locatario.tel||'').replace(/\D/g,'');
+  const dataPag=m.data_pag||new Date().toLocaleDateString('pt-BR');
+  const loc=u.locador||{};
+
+  let itens='';
+  if(parseFloat(u.aluguel)>0)itens+=`\n• Aluguel: R$ ${fmtR(parseFloat(u.aluguel))}`;
+  if(parseFloat(u.condominio)>0)itens+=`\n• Condomínio: R$ ${fmtR(parseFloat(u.condominio))}`;
+  if(parseFloat(m.agua_valor)>0)itens+=`\n• Água: R$ ${fmtR(parseFloat(m.agua_valor))}`;
+  if(u.energia_tipo==='percentual'&&parseFloat(m.energia_valor)>0)itens+=`\n• Energia: R$ ${fmtR(parseFloat(m.energia_valor))}`;
+  if(parseFloat(m.iptu)>0)itens+=`\n• IPTU: R$ ${fmtR(parseFloat(m.iptu))}`;
+  if(parseFloat(m.lixo)>0)itens+=`\n• Taxa de Lixo: R$ ${fmtR(parseFloat(m.lixo))}`;
+  if(parseFloat(m.outros)>0)itens+=`\n• Outros: R$ ${fmtR(parseFloat(m.outros))}`;
+
+  const msg=`🧾 *RECIBO DE PAGAMENTO*\n\n*Imóvel:* ${p.nome} — ${u.numero}\n*Locador:* ${loc.nome||'Afrânio Melo & Luciene Maura'}\n*Locatário:* ${nome}\n*Competência:* ${labelMes(mesSel)}\n*Data do Pagamento:* ${dataPag}\n\n*Discriminação:*${itens}\n\n*Total cobrado: R$ ${fmtR(total)}*\n*Valor pago: R$ ${fmtR(pago)}*\n${!m.quitado&&saldo>0?`*Saldo restante: R$ ${fmtR(saldo)}*`:'*✓ Pagamento quitado*'}\n\nAgradecemos a pontualidade! 😊\n\n*Afrânio Melo & Luciene Maura*\n(27) 99834-1799`;
+  if(tel)window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`,'_blank');
+  else{navigator.clipboard&&navigator.clipboard.writeText(msg);toast('Número não cadastrado. Recibo copiado!');}
+}
+
+// ===== CONTRATO =====
+function abrirContrato(predioId,unidId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const u=p&&p.unidades.find(x=>x.id===unidId);
+  if(!u)return;
+  const lct=u.locatario||{};
+  const aluguel=parseFloat(u.aluguel)||0;
+  const cond=parseFloat(u.condominio)||0;
+  document.getElementById('modal-doc-titulo').textContent=`Revisar — Contrato ${u.numero}`;
+  document.getElementById('modal-doc-body').innerHTML=`
+    <p style="color:#6b7280;font-size:13px;margin-bottom:14px">Revise os dados. Campos em branco não aparecerão no contrato.</p>
+    <div class="mc-grid">
+      <div class="mc"><label>Nome do Locatário</label><input id="ct-nome" value="${esc(lct.nome||'')}"></div>
+      <div class="mc"><label>CPF</label><input id="ct-cpf" value="${esc(lct.cpf||'')}"></div>
+      <div class="mc"><label>RG</label><input id="ct-rg" value="${esc(lct.rg||'')}"></div>
+      <div class="mc"><label>E-mail</label><input id="ct-email" value="${esc(lct.email||'')}"></div>
+      <div class="mc"><label>Telefone</label><input id="ct-tel" value="${esc(lct.tel||'')}"></div>
+      <div class="mc"><label>Endereço do Locatário</label><input id="ct-end" value="${esc(lct.endereco||'')}"></div>
+      <div class="mc"><label>Data de Assinatura</label><input id="ct-assin" value="${esc(lct.data_assinatura||new Date().toLocaleDateString('pt-BR'))}"></div>
+      <div class="mc"><label>Vencimento do Contrato</label><input id="ct-venc" value="${esc(lct.vencimento_contrato||'')}"></div>
+      <div class="mc"><label>Aluguel (R$)</label><input id="ct-aluguel" type="number" step="0.01" value="${aluguel}"></div>
+      <div class="mc"><label>Condomínio (R$)</label><input id="ct-cond" type="number" step="0.01" value="${cond}"></div>
+      <div class="mc"><label>Caução (R$)</label><input id="ct-caucao" type="number" step="0.01" value="${parseFloat(lct.caucao_valor)||(aluguel*2)}"></div>
+      <div class="mc"><label>Cotas de Água</label><input id="ct-cotas" value="${esc(String(lct.cotas_agua||1))}"></div>
+      <div class="mc"><label>Total de Cotas do Prédio</label><input id="ct-totalcotas" value="${esc(String(p.total_cotas_agua||19))}"></div>
+      <div class="mc"><label>Matrícula CESAN</label><input id="ct-cesan" value="${esc(lct.matricula_cesan||'')}"></div>
+      <div class="mc"><label>Instalação EDP</label><input id="ct-edp" value="${esc(lct.instalacao_edp||'')}"></div>
+      <div class="mc"><label>Animais domésticos</label><select id="ct-animais"><option value="nao">Não permitido</option><option value="sim">Sim — 1 cão de pequeno porte</option></select></div>
+      <div class="mc" style="grid-column:1/-1"><label>Chaves entregues</label><input id="ct-chaves" value="01 jogo de chaves"></div>
+      <div class="mc" style="grid-column:1/-1"><label>Observações adicionais</label><textarea id="ct-obs" rows="2">${esc(lct.obs||'')}</textarea></div>
+    </div>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn-ok" onclick="gerarContratoFinal('${predioId}','${unidId}')">📄 Gerar Contrato</button>
+    </div>`;
+  document.getElementById('modal-doc').classList.add('aberto');
+}
+
+function gerarContratoFinal(predioId,unidId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const u=p&&p.unidades.find(x=>x.id===unidId);
+  if(!u)return;
+  const g=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+  const nome=g('ct-nome'),cpf=g('ct-cpf'),rg=g('ct-rg'),email=g('ct-email'),tel=g('ct-tel'),endLct=g('ct-end');
+  const dataAssin=g('ct-assin')||new Date().toLocaleDateString('pt-BR'),vencContrato=g('ct-venc');
+  const aluguel=parseFloat(g('ct-aluguel'))||0,cond=parseFloat(g('ct-cond'))||0,total=aluguel+cond;
+  const caucao=parseFloat(g('ct-caucao'))||(aluguel*2);
+  const cotas=g('ct-cotas')||'1',totalCotas=g('ct-totalcotas')||'19';
+  const cesan=g('ct-cesan'),edp=g('ct-edp'),animais=g('ct-animais'),chaves=g('ct-chaves'),obs=g('ct-obs');
+  const hoje=new Date();
+  const diaStr=hoje.getDate(),mesStr=MESES_NOME_PT[hoje.getMonth()],anoStr=hoje.getFullYear();
+
+  const body=`<div class="doc" id="doc-inner">
+<h1>CONTRATO DE LOCAÇÃO DE IMÓVEL RESIDENCIAL</h1>
+<p style="text-align:center;font-size:11px">Lei nº 8.245/1991 | Lei nº 10.406/2002 | Lei nº 13.709/2018 (LGPD)</p>
+<p>PELO PRESENTE INSTRUMENTO PARTICULAR DE LOCAÇÃO RESIDENCIAL, de acordo com a legislação vigente — Lei nº 8.245/1991 (Lei do Inquilinato), Lei nº 10.406/2002 (Código Civil), Lei nº 13.709/2018 (LGPD) — o Locador e o(a) Locatário(a) celebram o presente contrato sob as cláusulas seguintes:</p>
+<p><strong>CLÁUSULA PRIMEIRA — DAS PARTES CONTRATANTES</strong></p>
+<p>1.1 — Locadores:<br>
+1º Locador: AFRANIO GERALDO DE MELO, brasileiro, advogado, OAB/ES nº 23.365, CPF nº 877.073.656-15, Rua São Luís, nº 25, Jockey de Itaparica, Vila Velha/ES. Tel: (27) 99834-1799.<br>
+2º Locador: GABRIEL AFRÂNIO SOUZA MELO, brasileiro, corretor de imóveis, CRECI/ES nº 8.857, CPF nº 09.702.536-50, mesmo endereço.</p>
+<p>1.2 — Locatário(a):<br>
+${nome?`Nome: <strong>${nome}</strong>`:''} ${cpf?`CPF: ${cpf}`:''} ${rg?`RG: ${rg}`:''}<br>
+${email?`E-mail: ${email} `:''} ${tel?`Tel: ${tel}`:''}${endLct?`<br>Endereço: ${endLct}`:''}</p>
+<p><strong>CLÁUSULA SEGUNDA — DO OBJETO</strong></p>
+<p>Imóvel: ${p.nome} — ${u.numero}${p.endereco?', '+p.endereco:''}. Finalidade exclusivamente residencial.</p>
+<p><strong>CLÁUSULA TERCEIRA — DO PRAZO E VALORES</strong></p>
+<p>Prazo: 12 meses, de ${dataAssin} ${vencContrato?'a '+vencContrato:''}. Renovação automática em caso de silêncio das partes.</p>
+<p>Aluguel: <strong>R$ ${fmtR(aluguel)} (${extenso(aluguel)})</strong>${cond>0?`, acrescido de condomínio de R$ ${fmtR(cond)} (${extenso(cond)}), totalizando R$ ${fmtR(total)} (${extenso(total)})`:''}, na modalidade "mora-se para pagar". Pagamento até o dia 05 de cada mês via PIX: lucienemaurapsicanalise@gmail.com.</p>
+<p>Multa por atraso: 10% + 1% a.m. + IPCA pro rata die.</p>
+${cesan?`<p>Água (matrícula CESAN ${cesan}): rateada entre as unidades. Esta unidade responde por ${cotas} cota(s) de ${totalCotas} totais. Pagamento 02 dias antes do vencimento. SOB PENA DE QUEBRA DE CONTRATO.</p>`:''}
+${edp?`<p>Energia elétrica (EDP nº ${edp}): a conta deverá ser transferida para o nome do(a) Locatário(a) antes da mudança. SOB PENA DE QUEBRA DE CONTRATO.</p>`:''}
+<p>IPTU e Taxa de Lixo: pagos pelo(a) Locatário(a) nos vencimentos. SOB PENA DE QUEBRA DE CONTRATO.</p>
+${caucao>0?`<p>Caução: R$ ${fmtR(caucao)} (${extenso(caucao)}), equivalente a 2 aluguéis, pago à vista na assinatura. Devolvido em até 30 dias após entrega das chaves, corrigido pela poupança.</p>`:''}
+<p>Rescisão antecipada pelo(a) Locatário(a): multa de 2 aluguéis proporcional ao tempo restante. Reajuste anual: IGP-M ou valor de mercado.</p>
+${animais==='sim'?'<p>Fica autorizada a permanência de 01 cachorro de pequeno porte, desde que não perturbe a vizinhança e respeite as normas do condomínio.</p>':''}
+<p><strong>CLÁUSULA QUARTA — DAS OBRIGAÇÕES DO(A) LOCATÁRIO(A)</strong></p>
+<p>O(A) Locatário(a) recebe o imóvel em perfeito estado, conforme Laudo de Vistoria (Anexo I). Compromete-se a conservá-lo, proibindo perfurar azulejos, sublocar sem autorização, ou realizar benfeitorias sem aprovação. Pintura ao final: custo do(a) Locatário(a), descontado da caução.</p>
+<p><strong>CLÁUSULA QUINTA — REGRAS GERAIS</strong></p>
+<p>É proibida a posse ou comércio de substâncias ilícitas (Lei nº 11.343/2006). O imóvel pode ser posto à venda, assegurado direito de preferência ao(à) Locatário(a) (arts. 27 a 34 da Lei nº 8.245/1991). LGPD: dados usados exclusivamente para gestão contratual (Lei nº 13.709/2018).</p>
+<p><strong>CLÁUSULA SEXTA — MULTAS E FORO</strong></p>
+<p>Descumprimento: advertência; após 3ª infração, desocupação em 30 dias + multa de 2 aluguéis. Título executivo extrajudicial (art. 784, III, CPC). Foro: Comarca de Vila Velha/ES.</p>
+${chaves?`<p>Chaves entregues: ${chaves}.</p>`:''}
+${obs?`<p>Observações: ${obs}</p>`:''}
+<p>As partes declaram ter lido e estar de acordo com todo o instrumento, firmado em 02 vias.</p>
+<p>Vila Velha/ES, ${diaStr} de ${mesStr} de ${anoStr}.</p>
+<div class="assinaturas">
+  <div class="ass">1º LOCADOR: AFRANIO GERALDO DE MELO<br>CPF: 877.073.656-15</div>
+  <div class="ass">2º LOCADOR: GABRIEL AFRÂNIO SOUZA MELO<br>CPF: 09.702.536-50</div>
+  <div class="ass">${nome?'LOCATÁRIO(A): '+nome:'LOCATÁRIO(A): ___________________________'}<br>${cpf?'CPF: '+cpf:''}</div>
+  <div></div>
+  <div class="ass">TESTEMUNHA 1: ___________________________ CPF: _______________</div>
+  <div class="ass">TESTEMUNHA 2: ___________________________ CPF: _______________</div>
+</div>
+<p style="text-align:center;margin-top:24px;font-size:11px">Afrânio e Gabriel Consultoria e Negócios Imobiliários Ltda — CNPJ 26.946.290/0001-54 | CRECI/ES 8857F<br>
+Rua São Luís, nº 25, Ed. Veraneio, Lojas 01 e 02, Jockey de Itaparica, Vila Velha/ES — CEP 29.103-890<br>
+(27) 99834-1799 | afraniodemelo@yahoo.com.br</p>
+<div style="margin-top:30px;border-top:2px solid #000;padding-top:16px">
+<h2 style="text-align:center;font-size:14px;margin-bottom:12px">ANEXO I — LAUDO DE VISTORIA</h2>
+<p>Imóvel: ${p.nome} — ${u.numero}${p.endereco?', '+p.endereco:''}</p>
+<p>Data da vistoria: _______ / _______ / _______ &nbsp;&nbsp; Locador: Afranio Geraldo de Melo (CPF 877.073.656-15)</p>
+${nome?`<p>Locatário(a): ${nome}${cpf?' CPF: '+cpf:''}</p>`:''}
+<p>Pintura: Bom estado. Estado geral: Imóvel entregue em bom estado de conservação e funcionamento.</p>
+${chaves?`<p>Chaves entregues: ${chaves}</p>`:''}
+<div class="assinaturas" style="margin-top:30px">
+  <div class="ass">LOCADOR(ES)</div>
+  <div class="ass">${nome?'LOCATÁRIO(A): '+nome:'LOCATÁRIO(A)'}</div>
+</div>
+</div>
+</div>`;
+  document.getElementById('modal-doc-titulo').textContent=`Contrato — ${u.numero}`;
+  document.getElementById('modal-doc-body').innerHTML=body;
+}
+
+// ===== NOTIFICAÇÃO =====
+function abrirNotificacao(predioId,unidId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const u=p&&p.unidades.find(x=>x.id===unidId);
+  if(!u)return;
+  const lct=u.locatario||{};
+  const aluguel=parseFloat(u.aluguel)||0;
+  const hoje=new Date();
+  const vigencia=MESES_NOME_UP[hoje.getMonth()]+' DE '+hoje.getFullYear();
+  document.getElementById('modal-doc-titulo').textContent=`Notificação — ${u.numero}`;
+  document.getElementById('modal-doc-body').innerHTML=`
+    <p style="color:#6b7280;font-size:13px;margin-bottom:14px">Revise os dados antes de gerar a notificação.</p>
+    <div class="mc-grid">
+      <div class="mc"><label>Nome do Locatário</label><input id="nt-nome" value="${esc(lct.nome||'')}"></div>
+      <div class="mc"><label>CPF do Locatário</label><input id="nt-cpf" value="${esc(lct.cpf||'')}"></div>
+      <div class="mc"><label>Valor atual do aluguel (R$)</label><input id="nt-atual" type="number" step="0.01" value="${aluguel}"></div>
+      <div class="mc"><label>Novo valor do aluguel (R$)</label><input id="nt-novo" type="number" step="0.01" value="${aluguel}"></div>
+      <div class="mc"><label>Vigência do novo valor</label><input id="nt-vigencia" value="${vigencia}"></div>
+      <div class="mc"><label>Prazo para manifestação</label><input id="nt-prazo" value="24 (vinte e quatro) horas"></div>
+    </div>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn-ok" onclick="gerarNotificacaoFinal('${predioId}','${unidId}')">📄 Gerar Notificação</button>
+    </div>`;
+  document.getElementById('modal-doc').classList.add('aberto');
+}
+
+function gerarNotificacaoFinal(predioId,unidId){
+  const p=dados.predios.find(x=>x.id===predioId);
+  const u=p&&p.unidades.find(x=>x.id===unidId);
+  if(!u)return;
+  const g=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+  const nome=g('nt-nome'),cpf=g('nt-cpf');
+  const valAtual=parseFloat(g('nt-atual'))||0,valNovo=parseFloat(g('nt-novo'))||0;
+  const vigencia=g('nt-vigencia'),prazo=g('nt-prazo');
+  const hoje=new Date();
+  const diaStr=hoje.getDate(),mesStr=MESES_NOME_UP[hoje.getMonth()],anoStr=hoje.getFullYear();
+
+  const body=`<div class="doc" id="doc-inner">
+<h1>NOTIFICAÇÃO EXTRAJUDICIAL PARA RENOVAÇÃO DE CONTRATO DE LOCAÇÃO</h1>
+<p style="text-align:center;font-size:11px">Lei nº 8.245/1991 (Lei do Inquilinato)</p>
+<p>Vila Velha/ES, ${diaStr} de ${mesStr} de ${anoStr}.</p>
+<p><strong>QUALIFICAÇÃO DAS PARTES:</strong></p>
+<p><strong>LOCADOR:</strong> AFRANIO GERALDO DE MELO, inscrito no CPF sob o nº 877.073.656-15.</p>
+<p><strong>LOCATÁRIO(A):</strong> ${nome||'___________'}, inscrito(a) no CPF sob o nº ${cpf||'___________'}.</p>
+<p><strong>IMÓVEL OBJETO DA LOCAÇÃO:</strong><br>${p.nome} — ${u.numero}${p.endereco?', '+p.endereco:''}.</p>
+<p>Prezado(a) Locatário(a),</p>
+<p>Na qualidade de Advogado responsável pela administração do contrato de locação acima identificado, e considerando o bom relacionamento entre as partes até o presente momento, venho, por meio desta <strong>NOTIFICAÇÃO EXTRAJUDICIAL</strong>, comunicar o(a) Locatário(a) acerca das condições para a renovação contratual, nos termos da Lei nº 8.245/1991 (Lei do Inquilinato) e demais disposições legais aplicáveis.</p>
+<p><strong>DAS CONDIÇÕES PARA RENOVAÇÃO:</strong></p>
+<p><strong>1. FORMALIZAÇÃO DA RENOVAÇÃO:</strong> A renovação do presente contrato de locação será formalizada mediante a celebração de novo instrumento contratual, a ser assinado por todas as partes, com reconhecimento de firma por meio de assinatura eletrônica qualificada, em conformidade com a Medida Provisória nº 2.200-2, de 24 de agosto de 2001 — ICP-Brasil.</p>
+<p><strong>2. VALOR DO ALUGUEL VIGENTE:</strong> O valor mensal do aluguel atualmente praticado é de <strong>R$ ${fmtR(valAtual)} (${extenso(valAtual)})</strong>.</p>
+<p><strong>3. REAJUSTE DO ALUGUEL:</strong> Em razão do reajuste baseado no valor de mercado e na variação do índice contratual, o novo valor mensal do aluguel passará a ser de <strong>R$ ${fmtR(valNovo)} (${extenso(valNovo)})</strong>, com vigência a partir de ${vigencia}.</p>
+<p><strong>4. ENCARGOS DA LOCAÇÃO:</strong> As despesas de condomínio, energia elétrica e IPTU permanecerão sob responsabilidade exclusiva do(a) Locatário(a), conforme previsto no contrato originário.</p>
+<p><strong>5. TRATATIVAS DE RENOVAÇÃO:</strong> Todas as tratativas deverão ser realizadas pelo(a) Locatário(a) pessoalmente no escritório responsável pelo contrato, situado no endereço indicado ao final desta notificação.</p>
+<p><strong>6. PRAZO PARA MANIFESTAÇÃO:</strong> Aguardamos a manifestação expressa do(a) Locatário(a) no prazo de ${prazo}, contadas do recebimento desta notificação.</p>
+<p><strong>7. EFEITO DO SILÊNCIO:</strong> A ausência de manifestação contrária dentro do prazo estipulado será interpretada como <strong>ACEITE TÁCITO</strong> das condições ora propostas, implicando a renovação automática do contrato com o novo valor de <strong>R$ ${fmtR(valNovo)} (${extenso(valNovo)})</strong> mensais, a partir de ${vigencia}.</p>
+<p>Permanecemos à inteira disposição para quaisquer esclarecimentos adicionais.</p>
+<p>Atenciosamente,</p>
+<p><strong>Dr. Afrânio de Melo</strong><br>
+Advogado – OAB/ES nº 23.365 | Corretor de Imóveis – CRECI/ES nº 8.857<br>
+Rua São Luís, nº 25, Edifício Veraneio, Lojas 01 e 02, Bairro Jockey de Itaparica, CEP: 29.103-890 – Vila Velha/ES<br>
+E-mail: afraniodemelo@yahoo.com.br<br>
+Telefones: (27) 99834-1799 | (27) 3075-6863</p>
+<p><strong>Consultores Imobiliários:</strong><br>Paulo Melo – (27) 99513-5393 | Rafaela Alves – (27) 99636-4087</p>
+<div class="assinaturas" style="margin-top:40px">
+  <div class="ass">LOCADOR: AFRANIO GERALDO DE MELO<br>CPF: 877.073.656-15</div>
+  <div class="ass">${nome?'LOCATÁRIO(A): '+nome:'LOCATÁRIO(A): ___________________________'}<br>${cpf?'CPF: '+cpf:'CPF: ___________________________'}</div>
+</div>
+</div>`;
+  document.getElementById('modal-doc-titulo').textContent=`Notificação — ${u.numero}`;
+  document.getElementById('modal-doc-body').innerHTML=body;
+}
+
+function imprimirDoc(){
+  const inner=document.getElementById('doc-inner');
+  if(!inner)return;
+  const w=window.open('','_blank');
+  w.document.write(`<html><head><title>Documento</title><style>
+    body{font-family:'Times New Roman',serif;font-size:13px;line-height:1.8;padding:30px;max-width:800px;margin:0 auto}
+    h1{text-align:center;font-size:16px;margin-bottom:14px}
+    h2{text-align:center;font-size:14px;margin-bottom:12px}
+    p{margin-bottom:10px;text-align:justify}
+    .assinaturas{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+    .ass{text-align:center;border-top:1px solid #000;padding-top:6px;font-size:12px}
+  </style></head><body>${inner.innerHTML}</body></html>`);
+  w.document.close();w.print();
+}
+
+// ===== NUVEM =====
+async function salvarNuvem(){
+  toast('Salvando...');
+  try{
+    const r=await fetch(SHEETS_URL,{method:'POST',body:JSON.stringify(dados)});
+    const j=await r.json();
+    toast(j.status==='ok'?'✓ Salvo na nuvem!':'Erro ao salvar!',j.status!=='ok');
+  }catch(e){toast('Erro de conexão!',true);}
+}
+async function carregarNuvem(){
+  if(!confirm('Carregar da nuvem? Dados atuais serão substituídos.'))return;
+  toast('Carregando...');
+  try{
+    const r=await fetch(SHEETS_URL);
+    const j=await r.json();
+    if(j&&j.predios){dados=j;sv();renderTabs();renderContent();toast('✓ Dados carregados!');}
+    else toast('Nenhum dado encontrado.',true);
+  }catch(e){toast('Erro de conexão!',true);}
+}
+
+// ===== UTILS =====
+function fecharModal(id){document.getElementById(id).classList.remove('aberto');}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtR(v){return (parseFloat(v)||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function toast(msg,erro=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(erro?' erro':'')+' show';
+  setTimeout(()=>t.className='toast'+(erro?' erro':''),3500);
+}
+function parseDateVenc(vc){
+  if(!vc)return null;
+  const mn={JANEIRO:0,FEVEREIRO:1,MARÇO:2,ABRIL:3,MAIO:4,JUNHO:5,JULHO:6,AGOSTO:7,SETEMBRO:8,OUTUBRO:9,NOVEMBRO:10,DEZEMBRO:11};
+  const partes=vc.toUpperCase().split(' ');
+  const m=mn[partes[partes.length-2]||partes[0]];
+  const a=parseInt(partes[partes.length-1]);
+  if(m===undefined||isNaN(a))return null;
+  return new Date(a,m+1,0);
+}
+function extenso(v){
+  if(!v||v===0)return 'zero reais';
+  const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+  const d=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+  const c=['','cem','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+  function n(x){
+    x=Math.round(x);
+    if(x===0)return '';
+    if(x===100)return 'cem';
+    if(x<20)return u[x];
+    if(x<100)return d[Math.floor(x/10)]+(x%10?' e '+u[x%10]:'');
+    const r=x%100;
+    return c[Math.floor(x/100)]+(r?' e '+n(r):'');
+  }
+  const int=Math.floor(v),cts=Math.round((v-int)*100);
+  let res='';
+  if(int>0){
+    if(int>=1000){const mil=Math.floor(int/1000),resto=int%1000;res+=(mil===1?'mil':n(mil)+' mil')+(resto>0?' e '+n(resto):'');}
+    else res+=n(int);
+    res+=int===1?' real':' reais';
+  }
+  if(cts>0){if(res)res+=' e ';res+=n(cts)+(cts===1?' centavo':' centavos');}
+  return res||'zero reais';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('aberto');});
+});
+
+if(sessionStorage.getItem(AUTH_KEY)==='1'){
+  document.getElementById('tela-login').style.display='none';
+  document.getElementById('app').style.display='block';
+  iniciar();
+}
+</script>
+</body>
+</html>
